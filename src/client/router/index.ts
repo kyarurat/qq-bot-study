@@ -15,10 +15,32 @@ const router = createRouter({
       meta: { title: "首页", requiresAuth: true },
     },
     {
-      path: "/messages",
-      name: "messages",
+      path: "/bots",
+      name: "bots",
+      component: () => import("../views/BotsView.vue"),
+      meta: { title: "机器人", requiresAuth: true },
+    },
+    {
+      path: "/bots/:botId/messages",
+      name: "bot-messages",
       component: () => import("../views/MessagesView.vue"),
       meta: { title: "消息", requiresAuth: true },
+    },
+    {
+      path: "/bots/:botId/settings",
+      name: "bot-settings",
+      component: () => import("../views/SettingsView.vue"),
+      meta: { title: "机器人设置", requiresAuth: true },
+    },
+    {
+      path: "/settings",
+      name: "settings",
+      component: () => import("../views/SettingsView.vue"),
+      meta: { title: "全局设置", requiresAuth: true },
+    },
+    {
+      path: "/messages",
+      redirect: { name: "bots" },
     },
     {
       path: "/login",

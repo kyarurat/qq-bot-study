@@ -32,7 +32,8 @@ async function handleLogout(): Promise<void> {
 
       <nav class="navigation" aria-label="主导航">
         <RouterLink to="/home">首页</RouterLink>
-        <RouterLink to="/messages">消息</RouterLink>
+        <RouterLink to="/bots">机器人</RouterLink>
+        <RouterLink to="/settings">全局设置</RouterLink>
       </nav>
 
       <div class="sidebar-footer">
