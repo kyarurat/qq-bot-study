@@ -24,7 +24,8 @@ a {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -286,7 +287,8 @@ h2 {
   font-weight: 600;
 }
 
-input {
+input,
+textarea {
   width: 100%;
   min-width: 0;
   border: 1px solid #303949;
@@ -297,9 +299,20 @@ input {
   background: #0e1218;
 }
 
-input:focus {
+input:focus,
+textarea:focus {
   border-color: #4a85ff;
   box-shadow: 0 0 0 3px rgba(40, 111, 255, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #286fff;
 }
 
 .error {
@@ -401,6 +414,175 @@ input:focus {
   transform: translateY(0.25rem);
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #8d98aa;
+  font-size: 0.85rem;
+}
+
+.back-link:hover {
+  color: #fff;
+}
+
+.sub-navigation {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid #202631;
+  margin-bottom: 1.5rem;
+}
+
+.sub-navigation a {
+  border-bottom: 2px solid transparent;
+  padding: 0.65rem 0.9rem;
+  color: #8d98aa;
+  font-size: 0.9rem;
+}
+
+.sub-navigation a.router-link-exact-active {
+  border-color: #286fff;
+  color: #fff;
+}
+
+.bot-editor {
+  margin: 0 0 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.form-grid label,
+.setting-input {
+  display: grid;
+  gap: 0.5rem;
+  color: #b8c1cf;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-grid button {
+  justify-self: start;
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+  color: #8d98aa;
+  font-size: 0.8rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bot-list,
+.settings-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.bot-card,
+.setting-card,
+.empty-state {
+  border: 1px solid #202631;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: rgba(16, 20, 27, 0.88);
+}
+
+.bot-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bot-card.archived {
+  opacity: 0.72;
+}
+
+.bot-title-row,
+.bot-actions,
+.setting-heading,
+.setting-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bot-id {
+  margin: 0.45rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+}
+
+.bot-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.action-link {
+  border-radius: 0.7rem;
+  font-size: 0.85rem;
+}
+
+.danger-button {
+  color: #ff8b8b;
+  background: rgba(255, 80, 80, 0.1);
+}
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state p,
+.empty-copy {
+  color: #8d98aa;
+}
+
+.load-more {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.setting-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.setting-heading {
+  justify-content: space-between;
+}
+
+.setting-heading p {
+  margin: 0.4rem 0 0;
+  color: #8d98aa;
+  font-size: 0.8rem;
+}
+
+.source-badge {
+  border-radius: 99px;
+  padding: 0.3rem 0.55rem;
+  color: #6f9dff;
+  font-size: 0.7rem;
+  background: rgba(40, 111, 255, 0.12);
+}
+
+.setting-default {
+  margin: 0;
+  color: #6f798a;
+  font-size: 0.75rem;
+}
+
 @media (max-width: 760px) {
   .app-shell {
     display: block;
@@ -441,6 +623,15 @@ input:focus {
 
   .overview-card {
     min-height: auto;
+  }
+
+  .bot-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bot-actions {
+    justify-content: flex-start;
   }
 
   .page-header {

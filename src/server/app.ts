@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAuthPlugin } from "./auth.js";
 import type { AppConfig } from "./config.js";
+import { createDatabasePlugin } from "./database/plugin.js";
 import { apiRoutes } from "./router.js";
 
 export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
@@ -25,6 +26,7 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
       },
     },
   });
+  await app.register(createDatabasePlugin(config));
   await app.register(createAuthPlugin(config));
   await app.register(apiRoutes);
 

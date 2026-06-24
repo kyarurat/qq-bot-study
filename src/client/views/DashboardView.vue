@@ -1,5 +1,21 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
+import { apiRequest } from "../api";
+import type { Bot } from "../domain";
+
+const bots = ref<Bot[]>([]);
+const errorMessage = ref("");
+const activeCount = computed(() => bots.value.filter((bot) => bot.enabled).length);
+
+onMounted(async () => {
+  try {
+    const response = await apiRequest<{ bots: Bot[] }>("/api/bots");
+    bots.value = response.bots;
+  } catch (error) {
+    errorMessage.value = error instanceof Error ? error.message : "加载失败";
+  }
+});
 </script>
 
 <template>
@@ -14,21 +30,22 @@ import { RouterLink } from "vue-router";
 
     <div class="overview-grid">
       <article class="overview-card">
-        <span class="card-label">运行环境</span>
-        <strong>本地开发</strong>
-        <p>前端和 Node.js 服务均在本机运行。</p>
+        <span class="card-label">机器人数量</span>
+        <strong>{{ bots.length }}</strong>
+        <p>当前未归档的 QQ 机器人。</p>
       </article>
       <article class="overview-card">
-        <span class="card-label">QQ 接入</span>
-        <strong>待配置</strong>
-        <p>后续可以在独立页面中管理平台鉴权。</p>
+        <span class="card-label">启用状态</span>
+        <strong>{{ activeCount }} / {{ bots.length }}</strong>
+        <p>已启用并准备接收事件的机器人。</p>
       </article>
       <article class="overview-card action-card">
-        <span class="card-label">消息中心</span>
-        <strong>本地演示</strong>
-        <p>查看消息记录并模拟收到新消息。</p>
-        <RouterLink class="text-link" to="/messages">进入消息中心 →</RouterLink>
+        <span class="card-label">机器人管理</span>
+        <strong>独立配置</strong>
+        <p>每个机器人拥有独立凭据、消息和配置覆盖。</p>
+        <RouterLink class="text-link" to="/bots">管理机器人 →</RouterLink>
       </article>
     </div>
+    <p v-if="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
   </section>
 </template>
